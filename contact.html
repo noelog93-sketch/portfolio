@@ -44,8 +44,13 @@
           <p>Location: Available for remote and local opportunities</p>
         </div>
 
-        <form class="contact-form">
+        <form
+          class="contact-form"
+          action="https://formsubmit.co/ajax/noelnde21@gmail.com"
+          method="POST"
+        >
           <h2>Send a Message</h2>
+          <input type="hidden" name="_subject" value="New message from your portfolio" />
           <div class="form-group">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" required />
@@ -67,7 +72,7 @@
           </div>
 
           <button type="submit">Send Message</button>
-          <p class="form-status" aria-live="polite"></p>
+          <p class="form-status" aria-live="polite" role="status"></p>
         </form>
       </section>
     </main>

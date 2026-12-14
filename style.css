@@ -3,6 +3,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 /* 2. GLOBAL STLYES */
@@ -29,6 +30,9 @@ header {
   width: 100%;
   padding: 20px 8%;
   background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 nav {
   display: flex;

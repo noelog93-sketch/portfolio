@@ -41,10 +41,34 @@ if (themeToggle) {
 const contactForm = document.querySelector(".contact-form");
 
 if (contactForm) {
-    contactForm.addEventListener("submit", event => {
+    contactForm.addEventListener("submit", async event => {
         event.preventDefault();
         const status = contactForm.querySelector(".form-status");
-        status.textContent = "Thank you! Your message is ready to be sent.";
-        contactForm.reset();
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        status.textContent = "Sending your message...";
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: {
+                    Accept: "application/json"
+                }
+            });
+            const result = await response.json();
+
+            if (!response.ok || (result.success !== true && result.success !== "true")) {
+                throw new Error(result.message || "The message could not be sent.");
+            }
+
+            status.textContent = "Thank you! Your message has been sent.";
+            contactForm.reset();
+        } catch (error) {
+            console.error("Contact form submission failed:", error);
+            status.textContent = "Sorry, your message could not be sent. Please try again or email me directly.";
+        } finally {
+            submitButton.disabled = false;
+        }
     });
 }
