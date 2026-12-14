@@ -840,3 +840,335 @@ body.dark-mode .theme-toggle:hover {
     padding: 22px;
   }
 }
+
+.hero-image,
+.project-image,
+.about-image,
+.about-page-image {
+  overflow: hidden;
+}
+
+.hero-image {
+  flex: 0 1 460px;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.hero-image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.about-image img,
+.about-page-image img {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 10px 5%;
+    border-bottom: 1px solid #e6edf7;
+  }
+
+  nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    align-items: center;
+  }
+
+  .logo {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 21px;
+  }
+
+  nav ul {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+
+  nav ul li a {
+    display: block;
+    padding: 7px 9px;
+    border-radius: 999px;
+    background-color: #f4f8ff;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .theme-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 40px;
+  }
+
+  body.dark-mode header {
+    border-bottom-color: #2b3c58;
+  }
+
+  body.dark-mode nav ul li a {
+    background-color: #17243a;
+  }
+
+  .hero {
+    min-height: 0;
+    flex-direction: column;
+    gap: 28px;
+    padding: 52px 6%;
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 680px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(40px, 9vw, 54px);
+    line-height: 1.1;
+  }
+
+  .hero-content h2 {
+    font-size: clamp(19px, 4vw, 23px);
+    line-height: 1.4;
+  }
+
+  .hero-content p {
+    max-width: 58ch;
+    margin-right: auto;
+    margin-left: auto;
+    font-size: 15px;
+  }
+
+  .hero-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 460px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .hero-buttons a {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .hero-image {
+    flex: none;
+    max-width: 460px;
+  }
+
+  .featured-projects,
+  .about-preview,
+  .contact-preview,
+  .education,
+  .interests,
+  .timeline-section,
+  .learning-goals,
+  .contact-section {
+    padding: 52px 6%;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .section-heading h2,
+  .contact-preview h2 {
+    font-size: 30px;
+  }
+
+  .project-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 40px 6%;
+  }
+
+  .project-card {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .project-image {
+    height: 200px;
+    margin-bottom: 16px;
+  }
+
+  .about-preview,
+  .about-hero {
+    gap: 28px;
+  }
+
+  .about-image,
+  .about-page-image {
+    width: 100%;
+    min-height: 240px;
+    border-radius: 12px;
+  }
+
+  .about-hero {
+    min-height: 0;
+    padding: 52px 6%;
+  }
+
+  .about-page-content h1 {
+    font-size: 42px;
+  }
+
+  .project-hero,
+  .journey-hero,
+  .contact-hero {
+    padding: 54px 6%;
+    text-align: center;
+  }
+
+  .project-hero h1,
+  .journey-hero h1,
+  .contact-hero h1 {
+    font-size: 34px;
+  }
+
+  .project-hero p,
+  .journey-hero p,
+  .contact-hero p {
+    max-width: 58ch;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .education h2,
+  .interests h2,
+  .learning-goals h2 {
+    font-size: 26px;
+  }
+
+  .timeline {
+    margin-left: 4px;
+  }
+
+  .timeline-item {
+    margin-left: 23px;
+    padding: 20px;
+  }
+
+  .timeline-item::before {
+    left: -31px;
+  }
+
+  .goal-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .contact-section {
+    gap: 28px;
+  }
+
+  .contact-form {
+    padding: 22px;
+  }
+
+  .contact-details a {
+    overflow-wrap: anywhere;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px;
+  }
+
+  .contact-form button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  footer {
+    padding: 22px 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  nav ul {
+    gap: 4px;
+  }
+
+  nav ul li a {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+
+  .hero {
+    gap: 24px;
+    padding: 42px 5%;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  .hero-content h2 {
+    font-size: 19px;
+  }
+
+  .hero-buttons {
+    gap: 8px;
+  }
+
+  .hero-buttons a {
+    padding: 10px 8px;
+    font-size: 14px;
+  }
+
+  .section-heading h2,
+  .contact-preview h2 {
+    font-size: 27px;
+  }
+
+  .project-image {
+    height: 180px;
+  }
+
+  .about-page-content h1 {
+    font-size: 38px;
+  }
+
+  .project-hero h1,
+  .journey-hero h1,
+  .contact-hero h1 {
+    font-size: 30px;
+  }
+
+  .timeline-item {
+    margin-left: 21px;
+    padding: 17px;
+  }
+
+  .timeline-item::before {
+    left: -29px;
+  }
+
+  .contact-form {
+    padding: 18px;
+  }
+}
